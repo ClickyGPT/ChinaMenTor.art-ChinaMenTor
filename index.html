@@ -45,6 +45,13 @@
             },
             animation: {
               'spin-slow': 'spin 12s linear infinite',
+              'glow-pulse': 'glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              'glow-pulse': {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(211, 253, 80, 0.4)' },
+                '50%': { boxShadow: '0 0 40px rgba(211, 253, 80, 0.8)' },
+              }
             }
           }
         }

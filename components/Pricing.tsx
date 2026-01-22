@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Section from './ui/Section';
 import Container from './ui/Container';
 import Button from './ui/Button';
-import { Check, Sparkles } from 'lucide-react';
+import { Check, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 
 const plans = [
   {
+    id: 'starter',
     name: "Starter",
     description: "Perfect for creators just starting to repurpose content.",
     price: "$997",
@@ -22,6 +23,7 @@ const plans = [
     popular: false
   },
   {
+    id: 'growth',
     name: "Growth",
     description: "For brands ready to dominate social feeds daily.",
     price: "$1,997",
@@ -39,6 +41,7 @@ const plans = [
     popular: true
   },
   {
+    id: 'scale',
     name: "Scale",
     description: "Full-service content engine for large teams.",
     price: "Custom",
@@ -58,10 +61,21 @@ const plans = [
 ];
 
 const Pricing: React.FC = () => {
+  const [expandedPlans, setExpandedPlans] = useState<Record<string, boolean>>({
+    growth: true // Growth plan is expanded by default
+  });
+
+  const togglePlan = (id: string) => {
+    setExpandedPlans(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
   return (
     <Section className="bg-slate-950 relative overflow-hidden">
       {/* Background blobs */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-[128px] pointer-events-none"></div>
+      <div className="absolute top-1/4 left-0 w-96 h-96 bg-brand-500/5 rounded-full blur-[128px] pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-[128px] pointer-events-none"></div>
 
       <Container>
@@ -75,58 +89,75 @@ const Pricing: React.FC = () => {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8 items-start relative z-10">
-          {plans.map((plan, idx) => (
-            <div 
-              key={idx} 
-              className={`
-                relative p-8 rounded-3xl border transition-all duration-300
-                ${plan.popular 
-                  ? 'bg-slate-900/80 border-brand-500 shadow-[0_0_40px_rgba(20,184,166,0.15)] scale-100 lg:scale-105 z-10' 
-                  : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'
-                }
-              `}
-            >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-blue-500 text-white px-4 py-1 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
-                  <Sparkles size={14} /> Most Popular
-                </div>
-              )}
-
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-white mb-2">{plan.name}</h3>
-                <p className="text-slate-400 text-sm h-10">{plan.description}</p>
-              </div>
-
-              <div className="mb-8 flex items-baseline gap-1">
-                <span className="text-4xl font-black text-white">{plan.price}</span>
-                <span className="text-slate-500">{plan.period}</span>
-              </div>
-
-              <div className="mb-8 space-y-4">
-                {plan.features.map((feature, fIdx) => (
-                  <div key={fIdx} className="flex items-start gap-3">
-                    <div className={`mt-1 p-0.5 rounded-full ${plan.popular ? 'bg-brand-500 text-white' : 'bg-slate-800 text-slate-400'}`}>
-                      <Check size={12} strokeWidth={3} />
-                    </div>
-                    <span className="text-slate-300 text-sm">{feature}</span>
-                  </div>
-                ))}
-              </div>
-
-              <Button 
-                variant={plan.popular ? 'primary' : 'outline'} 
-                fullWidth 
-                className={plan.popular ? 'shadow-xl' : ''}
+          {plans.map((plan, idx) => {
+            const isExpanded = !!expandedPlans[plan.id];
+            
+            return (
+              <div 
+                key={idx} 
+                className={`
+                  relative p-8 rounded-3xl border transition-all duration-500
+                  ${plan.popular 
+                    ? 'bg-slate-900/80 border-brand-500 shadow-[0_0_40px_rgba(211,184,166,0.15)] scale-100 lg:scale-105 z-10' 
+                    : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'
+                  }
+                `}
               >
-                {plan.cta}
-              </Button>
-            </div>
-          ))}
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-emerald-500 text-black px-4 py-1 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
+                    <Sparkles size={14} /> Most Popular
+                  </div>
+                )}
+
+                <div className="mb-8">
+                  <h3 className="text-xl font-bold text-white mb-2 uppercase tracking-tighter">{plan.name}</h3>
+                  <p className="text-slate-400 text-sm h-10">{plan.description}</p>
+                </div>
+
+                <div className="mb-8 flex items-baseline gap-1">
+                  <span className="text-4xl font-black text-white">{plan.price}</span>
+                  <span className="text-slate-500">{plan.period}</span>
+                </div>
+
+                {/* Accordion Toggle */}
+                <button 
+                  onClick={() => togglePlan(plan.id)}
+                  className="w-full flex items-center justify-between py-4 text-brand-500 border-t border-slate-800 hover:text-brand-400 transition-colors group"
+                >
+                  <span className="text-sm font-bold uppercase tracking-widest">Included Features</span>
+                  {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                </button>
+
+                <div className={`grid transition-all duration-300 ease-in-out ${isExpanded ? 'grid-rows-[1fr] opacity-100 mb-8' : 'grid-rows-[0fr] opacity-0'}`}>
+                  <div className="overflow-hidden">
+                    <div className="space-y-4 pt-2">
+                      {plan.features.map((feature, fIdx) => (
+                        <div key={fIdx} className="flex items-start gap-3">
+                          <div className={`mt-1 p-0.5 rounded-full ${plan.popular ? 'bg-brand-500 text-black' : 'bg-slate-800 text-slate-400'}`}>
+                            <Check size={12} strokeWidth={3} />
+                          </div>
+                          <span className="text-slate-300 text-sm">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <Button 
+                  variant={plan.popular ? 'primary' : 'outline'} 
+                  fullWidth 
+                  className={plan.popular ? 'shadow-xl' : ''}
+                >
+                  {plan.cta}
+                </Button>
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-16 text-center">
             <p className="text-slate-500 text-sm">
-                Need a custom volume or specific enterprise requirements? <a href="#cta" className="text-brand-400 underline hover:text-brand-300">Let's talk</a>.
+                Need a custom volume or specific enterprise requirements? <a href="#cta" className="text-brand-400 underline hover:text-brand-300 transition-colors">Let's talk</a>.
             </p>
         </div>
       </Container>

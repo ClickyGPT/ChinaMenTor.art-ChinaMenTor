@@ -9,37 +9,31 @@ const services = [
     icon: <Instagram size={32} />,
     title: "Dynamic Reels",
     desc: "Perfectly timed, visually engaging clips.",
-    img: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&q=80&w=600"
   },
   {
     icon: <MonitorPlay size={32} />,
     title: "Trend TikToks",
     desc: "Optimized for virality with hooks.",
-    img: "https://images.unsplash.com/photo-1596550190715-fe88d52e5988?auto=format&fit=crop&q=80&w=600"
   },
   {
     icon: <Mic2 size={32} />,
     title: "Podcast Video",
     desc: "Convert audio gems into visual clips.",
-    img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=600"
   },
   {
     icon: <Twitter size={32} />,
     title: "Webinar Clips",
     desc: "Insights into bite-sized content.",
-    img: "https://images.unsplash.com/photo-1515168816513-48968b5e21d3?auto=format&fit=crop&q=80&w=600"
   },
   {
     icon: <MonitorPlay size={32} />,
     title: "Repurposing",
     desc: "Maximize existing content library.",
-    img: "https://images.unsplash.com/photo-1603575448360-153f093fd0b9?auto=format&fit=crop&q=80&w=600"
   },
   {
     icon: <BarChart3 size={32} />,
     title: "Engagement",
     desc: "Boost views, followers, and interaction.",
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600"
   }
 ];
 
@@ -96,14 +90,6 @@ const Services: React.FC = () => {
                 key={idx} 
                 className={`service-card relative group overflow-hidden border border-gray-800 bg-dark-900 transition-all duration-500 hover:z-50 ${idx % 2 === 0 ? 'mt-0' : 'lg:mt-12'}`}
             >
-                {/* Background Image */}
-                <div className="absolute inset-0 bg-gray-900">
-                    <img src={service.img} alt={service.title} className="w-full h-full object-cover opacity-30 group-hover:opacity-60 group-hover:scale-110 transition-all duration-700 mix-blend-luminosity" />
-                </div>
-                
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-transparent opacity-90 group-hover:opacity-70 transition-opacity"></div>
-
                 {/* Content */}
                 <div className="relative h-full p-8 flex flex-col justify-end z-10">
                     <div className="absolute top-8 right-8 text-brand-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
@@ -111,9 +97,11 @@ const Services: React.FC = () => {
                     </div>
 
                     <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div className="text-brand-500 mb-4">{service.icon}</div>
-                        <h3 className="text-3xl font-bold text-white mb-2 uppercase tracking-tight">{service.title}</h3>
-                        <p className="text-gray-400 text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                        <div className="text-brand-500 mb-6 bg-dark-950 w-16 h-16 flex items-center justify-center rounded-xl border border-gray-800 group-hover:border-brand-500 transition-colors">
+                          {service.icon}
+                        </div>
+                        <h3 className="text-3xl font-bold text-white mb-4 uppercase tracking-tight">{service.title}</h3>
+                        <p className="text-gray-400 text-lg opacity-60 group-hover:opacity-100 transition-opacity duration-500">
                             {service.desc}
                         </p>
                     </div>

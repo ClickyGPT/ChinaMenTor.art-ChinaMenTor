@@ -17,8 +17,8 @@ const Button: React.FC<ButtonProps> = ({
   const baseStyles = "inline-flex items-center justify-center font-bold tracking-tight transition-all duration-300 uppercase relative overflow-hidden group focus:outline-none";
   
   const variants = {
-    primary: "bg-brand-500 text-black border border-brand-500 hover:bg-white hover:text-black hover:border-white shadow-[0_0_20px_rgba(211,253,80,0.4)]",
-    secondary: "bg-white text-black hover:bg-brand-500 hover:border-brand-500 border border-transparent",
+    primary: "bg-brand-500 text-black border border-brand-500 shadow-[0_0_20px_rgba(211,253,80,0.4)]",
+    secondary: "bg-white text-black border border-transparent",
     outline: "bg-transparent border border-gray-600 text-smoke hover:border-brand-500 hover:text-brand-500"
   };
 
@@ -39,10 +39,16 @@ const Button: React.FC<ButtonProps> = ({
       `}
       {...props}
     >
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
+      <span className="relative z-10 flex items-center gap-2 transition-colors duration-300">{children}</span>
+      
       {/* Liquid Fill Effect for Primary */}
       {variant === 'primary' && (
         <div className="absolute inset-0 bg-white transform scale-y-0 origin-bottom transition-transform duration-300 group-hover:scale-y-100 z-0"></div>
+      )}
+
+      {/* Color Fill Effect for Secondary */}
+      {variant === 'secondary' && (
+        <div className="absolute inset-0 bg-brand-500 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100 z-0"></div>
       )}
     </button>
   );

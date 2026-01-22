@@ -87,14 +87,11 @@ const Positioning: React.FC = () => {
                     Why ChinaMenTor? Because volume wins, but quality converts. We give you both.
                 </p>
                 
-                {/* Visual Anchor */}
-                <div className="mt-12 w-full aspect-[4/5] bg-gray-800 rounded-lg overflow-hidden relative">
-                    <img 
-                        src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" 
-                        alt="Editor working" 
-                        className="w-full h-full object-cover opacity-80 mix-blend-luminosity"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-dark-950 to-transparent"></div>
+                {/* Visual Anchor Placeholder (Removed Image) */}
+                <div className="mt-12 w-full aspect-[4/5] bg-dark-900 border border-gray-800 rounded-lg flex items-center justify-center p-8">
+                  <div className="w-full h-full border-2 border-dashed border-gray-800 rounded flex items-center justify-center">
+                    <CheckCircle className="text-brand-500/20 w-16 h-16" />
+                  </div>
                 </div>
             </div>
 

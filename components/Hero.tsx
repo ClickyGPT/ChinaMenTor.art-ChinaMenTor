@@ -145,11 +145,6 @@ const Hero: React.FC = () => {
       {/* 3D Orbit Container */}
       <div ref={orbitRef} className="relative z-10 w-full max-w-7xl mx-auto px-6 h-full flex flex-col items-center justify-center transform-style-3d">
         
-        {/* Floating Thumbnails (Orbit 1) */}
-        <div className="absolute top-1/4 left-10 md:left-20 w-48 md:w-64 aspect-video bg-dark-800/80 border border-gray-800 rounded-lg transform -rotate-12 translate-z-100 shadow-2xl overflow-hidden hidden md:block animate-float">
-            <img src="https://images.unsplash.com/photo-1593697821252-0c9137d9fc45?auto=format&fit=crop&q=80&w=600" alt="Thumbnail 1" className="w-full h-full object-cover opacity-60 mix-blend-luminosity hover:mix-blend-normal transition-all duration-500" />
-        </div>
-
         {/* Center Content */}
         <div className="text-center relative z-20 mix-blend-screen">
           <div className="inline-flex items-center gap-2 border border-brand-500/30 px-4 py-1.5 rounded-full text-brand-500 text-xs font-mono mb-8 uppercase tracking-widest bg-brand-500/5 backdrop-blur-sm">
