@@ -1,37 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Zap, UserCheck, TrendingUp, Layers, CheckCircle } from 'lucide-react';
+import * as Icons from 'lucide-react';
 import Section from './ui/Section';
 import Container from './ui/Container';
+import Card from './ui/Card';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-const cards = [
-  {
-    icon: <Zap size={40} />,
-    title: "AI-Powered",
-    description: "Proprietary algorithms scan hours of footage in minutes to find viral hooks."
-  },
-  {
-    icon: <UserCheck size={40} />,
-    title: "Human-Refined",
-    description: "Expert editors add the nuance, humor, and pacing AI can't replicate."
-  },
-  {
-    icon: <TrendingUp size={40} />,
-    title: "Conversion-First",
-    description: "Every clip is engineered to drive clicks, follows, and sales."
-  },
-  {
-    icon: <Layers size={40} />,
-    title: "Dashboard",
-    description: "Real-time tracking of your content pipeline and performance metrics."
-  },
-  {
-    icon: <CheckCircle size={40} />,
-    title: "Efficiency",
-    description: "Turn one recording session into a month of social content."
-  }
-];
+import { positioningCards } from '../data/siteData';
 
 const Positioning: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,7 +24,7 @@ const Positioning: React.FC = () => {
         scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: "+=300%", // Scroll distance
+            end: "+=300%",
             pin: true,
             scrub: 1,
             anticipatePin: 1
@@ -58,63 +32,65 @@ const Positioning: React.FC = () => {
     });
 
     tl.to(cardsEl, {
-        xPercent: -100 * (cards.length - 1) / cards.length * 1.5, // Adjust for visible cards
+        xPercent: -100 * (positioningCards.length - 1) / positioningCards.length * 1.5,
         ease: "none"
     });
 
     return () => {
-        ScrollTrigger.getAll().forEach(t => t.kill());
+        tl.scrollTrigger?.kill();
+        tl.kill();
     };
   }, []);
 
   return (
     <section ref={sectionRef} className="bg-dark-950 overflow-hidden relative min-h-screen flex items-center">
-        {/* Background Typography */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none select-none opacity-[0.02]">
-            <span className="text-[20vw] font-black leading-none text-white block">AI / SYNC</span>
-            <span className="text-[20vw] font-black leading-none text-white block">HUMAN</span>
+            <span className="text-[20vw] font-black leading-none text-white block uppercase">AI / SYNC</span>
+            <span className="text-[20vw] font-black leading-none text-white block uppercase">HUMAN</span>
         </div>
 
         <Container className="relative z-10 w-full h-full flex flex-col md:flex-row items-center gap-12 md:gap-24">
-            
-            {/* Sticky Left Content */}
             <div className="md:w-1/3 flex-shrink-0">
-                <h2 className="text-4xl md:text-6xl font-black text-white mb-8 leading-tight">
+                <h2 className="text-4xl md:text-6xl font-extrabold text-white mb-8 leading-tight uppercase tracking-tight">
                     Mission <br/>
                     <span className="text-brand-500">Control.</span>
                 </h2>
-                <p className="text-xl text-gray-400 leading-relaxed border-l-2 border-brand-500 pl-6">
+                <p className="text-xl text-gray-400 font-normal leading-relaxed border-l-2 border-brand-500 pl-6">
                     Why ChinaMenTor? Because volume wins, but quality converts. We give you both.
                 </p>
                 
-                {/* Visual Anchor Placeholder (Removed Image) */}
                 <div className="mt-12 w-full aspect-[4/5] bg-dark-900 border border-gray-800 rounded-lg flex items-center justify-center p-8">
                   <div className="w-full h-full border-2 border-dashed border-gray-800 rounded flex items-center justify-center">
-                    <CheckCircle className="text-brand-500/20 w-16 h-16" />
+                    <Icons.CheckCircle className="text-brand-500/20 w-16 h-16" />
                   </div>
                 </div>
             </div>
 
-            {/* Horizontal Scrolling Cards */}
             <div ref={containerRef} className="md:w-2/3 overflow-hidden">
                 <div ref={cardsRef} className="flex gap-8 w-fit pl-4">
-                    {cards.map((card, idx) => (
-                        <div key={idx} className="w-[80vw] md:w-[400px] h-[500px] bg-dark-900 border border-gray-800 p-10 flex flex-col justify-between group hover:border-brand-500 transition-colors duration-500">
-                            <div>
-                                <div className="text-brand-500 mb-8 transform group-hover:scale-110 transition-transform duration-300 origin-left">
-                                    {card.icon}
+                    {positioningCards.map((card) => {
+                        const Icon = (Icons as any)[card.icon];
+                        return (
+                            <Card 
+                              key={card.id} 
+                              className="w-[80vw] md:w-[400px] h-[500px] flex flex-col justify-between group"
+                              padding="lg"
+                            >
+                                <div>
+                                    <div className="text-brand-500 mb-8 transform group-hover:scale-110 transition-transform duration-300 origin-left">
+                                        <Icon size={40} />
+                                    </div>
+                                    <h3 className="text-3xl font-bold text-white mb-4 uppercase tracking-tight">{card.title}</h3>
                                 </div>
-                                <h3 className="text-3xl font-bold text-white mb-4 uppercase tracking-tight">{card.title}</h3>
-                            </div>
-                            <div>
-                                <p className="text-lg text-gray-400 leading-relaxed">{card.description}</p>
-                                <div className="w-full h-px bg-gray-800 mt-8 group-hover:bg-brand-500 transition-colors"></div>
-                            </div>
-                        </div>
-                    ))}
+                                <div>
+                                    <p className="text-lg text-gray-400 leading-relaxed font-normal">{card.description}</p>
+                                    <div className="w-full h-px bg-gray-800 mt-8 group-hover:bg-brand-500 transition-colors"></div>
+                                </div>
+                            </Card>
+                        );
+                    })}
                 </div>
             </div>
-
         </Container>
     </section>
   );

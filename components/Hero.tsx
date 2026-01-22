@@ -26,20 +26,21 @@ const Hero: React.FC = () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    // Particle System (Data Stream)
+    // Particle System (Data Stream) - Optimized count for mobile
     const geometry = new THREE.BufferGeometry();
-    const count = 2000;
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 800 : 2000;
     const positions = new Float32Array(count * 3);
     
     for(let i = 0; i < count * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 20; // Spread
+      positions[i] = (Math.random() - 0.5) * 20; 
     }
     
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     
     const material = new THREE.PointsMaterial({
-      size: 0.02,
-      color: 0xd3fd50, // Brand Green
+      size: isMobile ? 0.03 : 0.02,
+      color: 0xd3fd50,
       transparent: true,
       opacity: 0.6,
     });
@@ -49,7 +50,6 @@ const Hero: React.FC = () => {
     
     camera.position.z = 5;
 
-    // Animation Loop
     let mouseX = 0;
     let mouseY = 0;
     let targetX = 0;
@@ -62,6 +62,7 @@ const Hero: React.FC = () => {
 
     document.addEventListener('mousemove', handleMouseMove);
 
+    let animationId: number;
     const animate = () => {
       targetX = mouseX * 0.001;
       targetY = mouseY * 0.001;
@@ -70,10 +71,9 @@ const Hero: React.FC = () => {
       particles.rotation.x += (targetY - particles.rotation.x) * 0.05;
       particles.rotation.y += (targetX - particles.rotation.y) * 0.05;
       
-      // Stream effect
       const positions = particles.geometry.attributes.position.array as Float32Array;
       for(let i = 1; i < count * 3; i += 3) {
-        positions[i] -= 0.02; // Move down
+        positions[i] -= 0.02;
         if(positions[i] < -10) {
           positions[i] = 10;
         }
@@ -81,17 +81,15 @@ const Hero: React.FC = () => {
       particles.geometry.attributes.position.needsUpdate = true;
 
       renderer.render(scene, camera);
-      requestAnimationFrame(animate);
+      animationId = requestAnimationFrame(animate);
     };
     
     animate();
 
     // --- GSAP ANIMATIONS ---
-    
-    // Title Reveal
     const words = titleRef.current?.innerText.split(' ');
     if (titleRef.current && words) {
-        titleRef.current.innerHTML = words.map(word => `<span class="inline-block overflow-hidden"><span class="inline-block translate-y-full will-change-transform title-word">${word}&nbsp;</span></span>`).join('');
+        titleRef.current.innerHTML = words.map(word => `<span class="inline-block overflow-hidden"><span class="inline-block translate-y-full title-word">${word}&nbsp;</span></span>`).join('');
     }
 
     const tl = gsap.timeline({ defaults: { ease: "cubic-bezier(0.16, 1, 0.3, 1)" }});
@@ -108,8 +106,7 @@ const Hero: React.FC = () => {
         "-=0.8"
     );
 
-    // Parallax on Scroll
-    gsap.to(containerRef.current, {
+    const scrollTween = gsap.to(containerRef.current, {
         scrollTrigger: {
             trigger: containerRef.current,
             start: "top top",
@@ -120,7 +117,6 @@ const Hero: React.FC = () => {
         opacity: 0.5
     });
 
-    // Resize Handler
     const handleResize = () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
@@ -131,7 +127,10 @@ const Hero: React.FC = () => {
     return () => {
         window.removeEventListener('resize', handleResize);
         document.removeEventListener('mousemove', handleMouseMove);
-        // Clean up Three.js
+        cancelAnimationFrame(animationId);
+        scrollTween.scrollTrigger?.kill();
+        scrollTween.kill();
+        tl.kill();
         geometry.dispose();
         material.dispose();
         renderer.dispose();
@@ -140,12 +139,10 @@ const Hero: React.FC = () => {
 
   return (
     <div ref={containerRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden perspective-1000">
-      <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full -z-10" />
+      <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full -z-10" aria-hidden="true" />
       
-      {/* 3D Orbit Container */}
       <div ref={orbitRef} className="relative z-10 w-full max-w-7xl mx-auto px-6 h-full flex flex-col items-center justify-center transform-style-3d">
         
-        {/* Center Content */}
         <div className="text-center relative z-20 mix-blend-screen">
           <div className="inline-flex items-center gap-2 border border-brand-500/30 px-4 py-1.5 rounded-full text-brand-500 text-xs font-mono mb-8 uppercase tracking-widest bg-brand-500/5 backdrop-blur-sm">
              <span className="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
@@ -166,7 +163,7 @@ const Hero: React.FC = () => {
               Get Free Content Audit
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <button className="text-sm font-bold uppercase tracking-widest text-gray-500 hover:text-white transition-colors border-b border-transparent hover:border-brand-500 pb-1">
+            <button className="text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-brand-500 pb-1">
                 View Showreel
             </button>
           </div>
@@ -174,7 +171,6 @@ const Hero: React.FC = () => {
 
       </div>
       
-      {/* Background Marquee Text */}
       <div className="absolute bottom-10 w-full overflow-hidden opacity-20 pointer-events-none select-none">
         <div className="whitespace-nowrap animate-marquee text-[10vw] font-black leading-none text-transparent stroke-text">
             VIRAL · VELOCITY · IMPACT · GROWTH · VIRAL · VELOCITY · IMPACT · GROWTH ·

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Section from './ui/Section';
 import Container from './ui/Container';
 import Button from './ui/Button';
@@ -39,30 +39,28 @@ const Testimonials: React.FC = () => {
   const [current, setCurrent] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
-  // Auto-play functionality
+  const nextSlide = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % testimonials.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  }, []);
+
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
     if (isAutoPlaying) {
-      interval = setInterval(() => {
-        setCurrent((prev) => (prev + 1) % testimonials.length);
-      }, 5000);
+      interval = setInterval(nextSlide, 5000);
     }
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, nextSlide]);
 
-  const nextSlide = () => {
+  const handleInteraction = (action: () => void) => {
     setIsAutoPlaying(false);
-    setCurrent((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const goToSlide = (index: number) => {
-    setIsAutoPlaying(false);
-    setCurrent(index);
+    action();
+    // Resume auto-play after 10 seconds of no interaction
+    const timer = setTimeout(() => setIsAutoPlaying(true), 10000);
+    return () => clearTimeout(timer);
   };
 
   return (
@@ -73,14 +71,11 @@ const Testimonials: React.FC = () => {
           <p className="text-slate-400">Our clients see tangible results – from increased engagement to significant audience growth.</p>
         </div>
         
-        {/* Slider Container */}
         <div className="relative max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 p-8 md:p-12 shadow-2xl">
-            {/* Decorative Icon */}
-            <div className="absolute top-8 left-8 text-slate-800 opacity-50">
+            <div className="absolute top-8 left-8 text-slate-800 opacity-50" aria-hidden="true">
                 <Quote size={64} fill="currentColor" />
             </div>
 
-            {/* Content */}
             <div className="relative z-10 min-h-[250px] flex flex-col justify-center items-center text-center transition-opacity duration-300">
                 <div className="flex gap-1 mb-6 text-amber-400">
                     {[...Array(5)].map((_, i) => <Star key={i} size={20} fill="currentColor" />)}
@@ -99,28 +94,26 @@ const Testimonials: React.FC = () => {
                 </div>
             </div>
 
-            {/* Controls */}
             <button 
-                onClick={prevSlide}
+                onClick={() => handleInteraction(prevSlide)}
                 className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-400 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
                 aria-label="Previous testimonial"
             >
                 <ChevronLeft size={20} />
             </button>
             <button 
-                onClick={nextSlide}
+                onClick={() => handleInteraction(nextSlide)}
                 className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-400 flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
                 aria-label="Next testimonial"
             >
                 <ChevronRight size={20} />
             </button>
 
-            {/* Dots */}
             <div className="flex justify-center gap-2 mt-8">
                 {testimonials.map((_, idx) => (
                     <button
                         key={idx}
-                        onClick={() => goToSlide(idx)}
+                        onClick={() => handleInteraction(() => setCurrent(idx))}
                         className={`w-2 h-2 rounded-full transition-all duration-300 ${idx === current ? 'bg-brand-500 w-6' : 'bg-slate-700 hover:bg-slate-600'}`}
                         aria-label={`Go to slide ${idx + 1}`}
                     />
@@ -128,7 +121,6 @@ const Testimonials: React.FC = () => {
             </div>
         </div>
 
-        {/* User Submission Option */}
         <div className="mt-12 text-center">
             <p className="text-slate-400 text-sm mb-4">Are you a happy client?</p>
             <Button variant="outline" size="sm" className="group">
