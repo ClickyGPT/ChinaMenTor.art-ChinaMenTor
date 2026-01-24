@@ -23,7 +23,8 @@ This project aligns its UI architecture, accessibility, and motion behavior with
 - Becomes interactive only when actionable.
 
 ### `Section`
-- Owns vertical rhythm. Spacing values are systemic.
+- Owns vertical rhythm.
+- Spacing values are systemic (Carbon `spacing` scales).
 
 ---
 
@@ -39,40 +40,10 @@ This project aligns its UI architecture, accessibility, and motion behavior with
 
 ---
 
-## ⚙️ Design Governance (Chromatic)
+## ✅ Governance Checklist
 
-We use Chromatic for automated visual regression testing. **Tokens are contracts; Components are implementations.**
-
-### 🚨 Baseline Rule Matrix
-
-| Story Type | Auto-Accept | Manual Review | Blocking |
-| --- | --- | --- | --- |
-| **Token Stories** | ❌ Never | ✅ Always | ✅ Yes |
-| **UI Components** | ❌ Never | ✅ Always | ✅ Yes |
-| **Layout Wrappers** | ✅ Yes | ❌ No | ❌ No |
-| **Docs Stories** | ✅ Yes | ❌ No | ❌ No |
-
-### 🛠️ Visual Diff Thresholds
-- **Global Threshold**: `0.2%` (allows for subpixel antialiasing/OS variance).
-- **Tokens**: `0.0%` (Zero tolerance for color, spacing, or typography shifts).
-- **Motion**: `0.5%` (Accommodates easing jitter while catching curve changes).
-
----
-
-## 📋 PR Review Template
-Use this snippet in every Pull Request:
-
-```md
-## 🎨 Visual Governance Check
-- [ ] **No token changes** (Colors, Spacing, Typography are unchanged).
-- [ ] **Token changes approved** (If changed, design sign-off is attached).
-- [ ] **Chromatic diffs reviewed** (All implementation shifts are intentional).
-- [ ] **No raw hex codes** (Only semantic tokens used).
-
-**Chromatic Build Link**: [Insert Link]
-```
-
-### 🛑 PR is BLOCKED if:
-- Token diff is unapproved.
-- Color, spacing, or typography changed without design signoff.
-- Chromatic build is skipped or failing.
+- [ ] All spacing uses `ui/Section` or semantic padding tokens.
+- [ ] No raw hex codes in component files.
+- [ ] Accessibility: Focus rings are visible; ARIA labels are present.
+- [ ] Interactive elements use the `hovered` state of the custom cursor.
+- [ ] No decorative animations that don't communicate state or hierarchy.

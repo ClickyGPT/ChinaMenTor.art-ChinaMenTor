@@ -5,24 +5,24 @@ import { CheckCircle2 } from 'lucide-react';
 
 const audiences = [
   {
-    title: "Startup Founders",
-    desc: "Elevate personal brand & explain complex products."
+    title: "Busy Moms",
+    desc: "Share your life, tips, and hacks without the burnout."
   },
   {
-    title: "Content Creators",
-    desc: "Expand audience & drive traffic to main platforms."
+    title: "Content Coaches",
+    desc: "Short form videos for coaches looking to grow."
   },
   {
-    title: "Web3 & AI Teams",
-    desc: "Demystify concepts & build community."
+    title: "Lifestyle Creators",
+    desc: "Turn everyday mom moments into viral content."
   },
   {
-    title: "Brands & Marketing",
-    desc: "Maintain consistent social presence."
+    title: "Brand Owners",
+    desc: "Connect with the powerful mom demographic authentically."
   },
   {
-    title: "Long-Form Creators",
-    desc: "Maximize existing assets efficiently."
+    title: "Aspiring Influencers",
+    desc: "Get the proven blueprints to start growing today."
   }
 ];
 
@@ -36,7 +36,7 @@ const Audience: React.FC = () => {
               Who We Serve
             </h2>
             <p className="text-slate-300 text-lg mb-8 leading-relaxed">
-              If you're creating valuable long-form content and need to amplify its reach without adding to your workload, you're in the right place.
+              ChinaMentor 🌶️ is for any mom who wants to master short-form video. Whether you want to share your story or build a business, we simplify the process.
             </p>
             <div className="grid gap-4">
               {audiences.map((item, idx) => (
@@ -72,7 +72,7 @@ const Audience: React.FC = () => {
                 
                 {/* Floating Badge */}
                 <div className="absolute -bottom-6 -right-6 bg-brand-500 text-slate-900 font-bold px-6 py-4 rounded-xl shadow-lg transform -rotate-3">
-                    Maximize Reach 🚀
+                    Mom Life Simplified 🌶️
                 </div>
              </div>
           </div>

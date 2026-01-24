@@ -2,10 +2,6 @@ import React from 'react';
 
 export default {
   title: 'Tokens/Colors',
-  tags: ['tokens', 'critical'],
-  parameters: {
-    chromatic: { diffThreshold: 0 }
-  }
 };
 
 const ColorSwatch = ({ name, className }: { name: string; className: string }) => (

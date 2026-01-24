@@ -1,68 +1,59 @@
-# ChinaMenTor.art - AI Video Repurposing MVP
+# ChinaMenTor.art — Frontend Optimization Notes
 
-## MVP Summary
-ChinaMenTor.art is a marketing website for an AI-powered video repurposing service. The current Minimum Viable Product (MVP) features a modern, animated landing page built with React, TypeScript, and Vite, showcasing services for transforming video content using artificial intelligence.
-
-### Key Features:
-- Hero section with Three.js particle animations
-- Service offerings (Instagram Reels, TikTok videos, etc.)
-- Portfolio showcase
-- Pricing plans
-- Customer testimonials with auto-play carousel
-- Workflow explanation
-- Audience targeting information
-- Call-to-action sections
-
-### Technical Stack:
-- **Frontend**: React 19, TypeScript, Vite
-- **Styling**: Tailwind CSS (Token-driven)
-- **Animations**: GSAP with ScrollTrigger
-- **3D Effects**: Three.js
-- **Smooth Scrolling**: Lenis
-- **Design System**: Carbon-aligned UI components
+This repository contains the frontend for **ChinaMenTor.art**, built with **Vite, React, and TypeScript**.
 
 ---
 
-## PRD Outline
-### 1. Performance Optimization Requirements
-**Priority: Critical**
-- Replace CDN Tailwind CSS with proper build-time processing.
-- Remove import maps and bundle dependencies via Vite for better caching.
-- Optimize Three.js particle system (reduce count on mobile).
-- Fix GSAP ScrollTrigger memory leaks with proper cleanup.
-- Implement code splitting with lazy loading for below-the-fold components.
+## 🚀 Performance Principles
 
-**Priority: High**
-- Optimize image loading (lazy loading, WebP format).
-- Reduce Google Fonts weights to only used variants (400, 600, 800).
-- Implement font-display: swap for better loading performance.
+### Build-Time Everything
+- Tailwind CSS is built at compile time (no runtime generation).
+- All dependencies are bundled via Vite for optimal tree-shaking and caching.
 
-### 2. Code Quality & Architecture Requirements
-**Priority: Medium**
-- Remove unnecessary React.FC type annotations.
-- Add unique keys to mapped components.
-- Implement error boundaries for graceful failure handling.
-- Extract hardcoded data to separate data files.
-- Use path aliases consistently.
-
-### 3. User Experience Requirements
-**Priority: High**
-- Ensure animations perform at 60 FPS on mid-range devices.
-- Disable heavy effects on mobile for battery life.
-- Add loading states for lazy-loaded components.
-
-### 4. Success Metrics
-- Initial bundle size: <500KB
-- First Contentful Paint: <1.5s
-- Time to Interactive: <3s
-- Lighthouse Performance Score: >90
-- Consistent 60 FPS animations
+### Fast First Paint
+- Code splitting implemented with `React.lazy` and `Suspense`.
+- Images are lazy-loaded and optimized.
+- Font weights are limited to reduce payload.
 
 ---
 
-## Design System & Governance
-This project utilizes a **Carbon-aligned** design system with automated visual regression testing via **Chromatic**.
+## 🎨 Design System: Carbon Alignment
 
-- **Tokens**: Critical design contracts (colors, spacing, typography).
-- **Governance**: PRs are blocked if token contracts are broken without approval.
-- **Visual Diffing**: 0.2% global threshold for component review; 0% for tokens.
+This project aligns with principles from IBM’s **Carbon Design System**.
+
+### Core Tenets
+- **Clarity over decoration**: UI elements exist to serve the content and user goals.
+- **Token-driven styling**: Semantic tokens are used for spacing, color, and typography.
+- **Accessibility as a baseline**: Built-in support for keyboard navigation and screen readers.
+- **Purposeful motion**: Animations communicate hierarchy or state changes.
+- **Composable components**: Modular UI primitives in `components/ui/`.
+
+### Component Structure
+- `ui/Card`: Standardized modular container for feature content.
+- `ui/Button`: Predictable interaction patterns with high visibility.
+- `ui/Section`: Consistent vertical rhythm and layout spacing.
+
+---
+
+## 🧱 Architecture Decisions
+
+### No CDN Dependencies
+To ensure reliability and performance, the site avoids runtime CDN scripts for core logic (Tailwind, dependencies).
+
+### Error Boundaries
+Critical components are wrapped in Error Boundaries to prevent full-app crashes, ensuring a professional enterprise-grade experience.
+
+---
+
+## ♿ Accessibility
+- Native cursor is preserved for all users.
+- Skip-to-content link provided for keyboard users.
+- ARIA labels and roles implemented on all interactive elements.
+- Color contrast meets WCAG AA standards.
+
+---
+
+## 🛠️ Development Notes
+- Use `import.meta.env.VITE_*` for environment variables.
+- Animations must be cleaned up on component unmount.
+- Always use the standard UI primitives to maintain design consistency.

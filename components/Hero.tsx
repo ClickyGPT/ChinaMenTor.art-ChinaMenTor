@@ -146,25 +146,25 @@ const Hero: React.FC = () => {
         <div className="text-center relative z-20 mix-blend-screen">
           <div className="inline-flex items-center gap-2 border border-brand-500/30 px-4 py-1.5 rounded-full text-brand-500 text-xs font-mono mb-8 uppercase tracking-widest bg-brand-500/5 backdrop-blur-sm">
              <span className="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
-             AI-Powered Velocity
+             Mom Life Made Simple
           </div>
           
           <h1 ref={titleRef} className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.9] mb-8 uppercase">
-            Level Up Your <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500">Content Velocity</span>
+            ChinaMentor 🌶️ <br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500">Viral Short-Form</span>
           </h1>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 font-light tracking-wide">
-            High-Conversion Short-Form Clips. <span className="text-brand-500 font-bold">AI-Powered</span>. Human Refined.
+            We make mom life simple. Discover simple strategies for busy moms to create <span className="text-brand-500 font-bold">viral short videos</span> and keep your audience engaged daily.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <Button size="lg" onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })}>
-              Get Free Content Audit
+              Get Viral Strategies
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
             <button className="text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-brand-500 pb-1">
-                View Showreel
+                View Tutorials
             </button>
           </div>
         </div>
@@ -173,7 +173,7 @@ const Hero: React.FC = () => {
       
       <div className="absolute bottom-10 w-full overflow-hidden opacity-20 pointer-events-none select-none">
         <div className="whitespace-nowrap animate-marquee text-[10vw] font-black leading-none text-transparent stroke-text">
-            VIRAL · VELOCITY · IMPACT · GROWTH · VIRAL · VELOCITY · IMPACT · GROWTH ·
+            VIRAL · MOM LIFE · SIMPLE · RELATABLE · VIRAL · MOM LIFE · SIMPLE · RELATABLE ·
         </div>
       </div>
     </div>

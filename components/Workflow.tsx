@@ -5,28 +5,28 @@ import Container from './ui/Container';
 const steps = [
   {
     number: "01",
-    title: "Submit Content",
-    desc: "Securely upload your long-form videos, audio files, or provide links."
+    title: "Browse Ideas",
+    desc: "Scroll through our 'Quick Tips' and find actionable advice tailored for busy moms."
   },
   {
     number: "02",
-    title: "AI Analysis",
-    desc: "Our proprietary AI sifts through hours of content to identify high-potential moments and engagement triggers."
+    title: "Get Blueprint",
+    desc: "Download a 'Viral Video Blueprint' to see exactly how to structure your next hit video."
   },
   {
     number: "03",
-    title: "Human Craft",
-    desc: "Expert editors review AI suggestions, add context, graphics, captions, and ensure brand alignment."
+    title: "Create Content",
+    desc: "Use our 'Ready-to-Post' assets or follow our easy tutorials to film your own mom moments."
   },
   {
     number: "04",
-    title: "Feedback Loop",
-    desc: "Review clips in your personalized dashboard. Provide feedback directly."
+    title: "Post & Engage",
+    desc: "Upload to your socials using our recommended tags and engage with the community."
   },
   {
     number: "05",
-    title: "Final Delivery",
-    desc: "Receive ready-to-publish, platform-optimized files."
+    title: "Go Viral",
+    desc: "Watch the views roll in. Simple, relatable content wins every time."
   }
 ];
 
@@ -36,10 +36,10 @@ const Workflow: React.FC = () => {
       <Container>
         <div className="mb-16 md:text-center max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Simple, Transparent, <span className="text-brand-400">Data-Driven</span>
+            Simple, Transparent, <span className="text-brand-400">Proven</span>
           </h2>
           <p className="text-slate-400">
-            Getting started is effortless. We handle the heavy lifting so you can focus on creating more great content.
+            Getting started is effortless. We provide the strategies, you provide the mom magic.
           </p>
         </div>
 

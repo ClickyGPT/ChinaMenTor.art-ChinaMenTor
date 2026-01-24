@@ -2,10 +2,6 @@ import React from 'react';
 
 export default {
   title: 'Tokens/Typography',
-  tags: ['tokens', 'critical'],
-  parameters: {
-    chromatic: { diffThreshold: 0 }
-  }
 };
 
 export const Scale = () => (

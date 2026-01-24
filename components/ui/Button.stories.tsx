@@ -4,7 +4,6 @@ import Button from './Button';
 export default {
   title: 'UI/Button',
   component: Button,
-  tags: ['ui', 'review'],
 };
 
 export const Variants = () => (

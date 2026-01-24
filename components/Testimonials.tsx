@@ -7,31 +7,31 @@ import { Star, ChevronLeft, ChevronRight, MessageSquarePlus, Quote } from 'lucid
 const testimonials = [
   {
     id: 1,
-    quote: "ChinaMenTor.art transformed our podcast clips. We saw a 300% increase in Instagram Reel views in the first month. The AI cuts are surprisingly accurate, and the human polish makes them perfect.",
-    author: "Alex Rivera",
-    role: "Host",
-    company: "TechTalks Daily"
+    quote: "ChinaMentor changed how I post. The viral blueprints are a lifesaver! I finally have a strategy that fits my busy mom life.",
+    author: "Sarah J.",
+    role: "Lifestyle Mom",
+    company: "Mom of 3"
   },
   {
     id: 2,
-    quote: "Finally, a service that gets our brand voice. Their AI-assisted clips cut down our content production time by 75%. I can focus on recording while they handle the distribution assets.",
-    author: "Sarah Chen",
-    role: "Marketing Director",
-    company: "FinTech Startups Inc."
+    quote: "Finally, strategies that work for busy moms. My engagement has doubled since I started using their 'Quick Tips'.",
+    author: "Michelle K.",
+    role: "Content Creator",
+    company: "Daily Vlog"
   },
   {
     id: 3,
-    quote: "The quality is unmatched. Our YouTube Shorts are now performing better than ever, driving new subscribers to our main channel every single day.",
-    author: "Marcus J.",
-    role: "Content Creator",
-    company: "The Future Lens"
+    quote: "I love the ready-to-post content. Saves me hours every week, so I can spend more time with my kids.",
+    author: "Jessica R.",
+    role: "Mompreneur",
+    company: "Small Biz Owner"
   },
   {
     id: 4,
-    quote: "From hours of raw stream content, they consistently pull out the most compelling 30 seconds. Invaluable for our Web3 project's visibility and community engagement.",
-    author: "Elena V.",
-    role: "Community Lead",
-    company: "DeFi Protocol X"
+    quote: "The simple tutorials helped me learn new tricks today. My reels look so much better and more professional.",
+    author: "Emily T.",
+    role: "New Creator",
+    company: "DIY Crafts"
   }
 ];
 
@@ -67,8 +67,8 @@ const Testimonials: React.FC = () => {
     <Section className="bg-slate-900 border-t border-slate-800 py-24">
       <Container>
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Results You Can Trust</h2>
-          <p className="text-slate-400">Our clients see tangible results – from increased engagement to significant audience growth.</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Real Mom Reviews</h2>
+          <p className="text-slate-400">Join our growing community of moms who are simplifying their content creation.</p>
         </div>
         
         <div className="relative max-w-4xl mx-auto bg-slate-950 rounded-3xl border border-slate-800 p-8 md:p-12 shadow-2xl">
@@ -122,10 +122,10 @@ const Testimonials: React.FC = () => {
         </div>
 
         <div className="mt-12 text-center">
-            <p className="text-slate-400 text-sm mb-4">Are you a happy client?</p>
+            <p className="text-slate-400 text-sm mb-4">Ready to share your story?</p>
             <Button variant="outline" size="sm" className="group">
                 <MessageSquarePlus size={16} className="mr-2 group-hover:text-brand-400" />
-                Submit Your Story
+                Comment Your Name
             </Button>
         </div>
 

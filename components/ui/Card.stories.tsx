@@ -4,7 +4,6 @@ import Card from './Card';
 export default {
   title: 'UI/Card',
   component: Card,
-  tags: ['ui', 'review'],
 };
 
 export const Default = () => (

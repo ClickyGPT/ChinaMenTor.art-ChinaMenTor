@@ -1,4 +1,3 @@
-
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 interface Props {
@@ -13,11 +12,10 @@ interface State {
 
 /**
  * ErrorBoundary component to catch errors in the component tree.
- * Uses public class fields for state and correctly typed generic Component inheritance.
+ * Uses a standard class constructor to ensure inherited members like 'props' and 'state'
+ * are correctly identified and typed by the TypeScript compiler.
  */
-// Fix: Using the named Component import directly ensures inherited members like 'props' are correctly typed and recognized by TypeScript.
 class ErrorBoundary extends Component<Props, State> {
-  // Use class property instead of constructor for cleaner state initialization
   public state: State = {
     hasError: false
   };
@@ -28,13 +26,15 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    // Log the error to console
+    // Log the error to console for debugging purposes
     console.error('Uncaught error:', error, errorInfo);
   }
 
-  public render(): ReactNode {
-    // Destructure state and props to improve type inference and ensure clean access to instance properties
+  public render() {
+    // Destructure state and props to improve readability and ensure clean access to instance properties
     const { hasError } = this.state;
+    
+    // Access inherited members from the Component base class.
     const { children, fallback } = this.props;
 
     if (hasError) {

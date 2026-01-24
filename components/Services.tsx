@@ -45,10 +45,10 @@ const Services: React.FC = () => {
       <Container>
         <div className="text-left mb-24 max-w-4xl">
           <h2 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tighter uppercase">
-            Ignition <span className="text-brand-500">Sequence</span>
+            Key <span className="text-brand-500">Pillars</span>
           </h2>
           <p className="text-xl text-gray-400 font-normal">
-            We extract valuable nuggets and polish them into shareable, high-performing assets.
+            We provide clear, practical advice and fresh ideas designed to simplify content creation while balancing family life.
           </p>
         </div>
 

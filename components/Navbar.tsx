@@ -30,7 +30,7 @@ const Navbar: React.FC = () => {
             <Video size={24} strokeWidth={2.5} />
           </div>
           <span className="font-extrabold text-xl tracking-tighter uppercase">
-            ChinaMenTor<span className="text-interactive-primary">.art</span>
+            ChinaMentor<span className="text-interactive-primary"> 🌶️</span>
           </span>
         </div>
         <div>

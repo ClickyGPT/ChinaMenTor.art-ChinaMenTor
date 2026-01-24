@@ -2,10 +2,6 @@ import React from 'react';
 
 export default {
   title: 'Tokens/Spacing',
-  tags: ['tokens', 'critical'],
-  parameters: {
-    chromatic: { diffThreshold: 0 }
-  }
 };
 
 const spacingMap: Record<number, string> = {

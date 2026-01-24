@@ -1,166 +1,162 @@
-import React from 'react';
-import { Instagram, Youtube, Twitter, Mic2, MonitorPlay, BarChart3, Zap, UserCheck, TrendingUp, Layers, CheckCircle, Video, Mic, Presentation } from 'lucide-react';
+import { Instagram, Youtube, Twitter, Mic2, MonitorPlay, BarChart3, Zap, UserCheck, TrendingUp, Layers, CheckCircle, Video, Mic, Presentation, Cpu, MousePointer2, ZapOff, Sparkles, Lightbulb, ShoppingBag } from 'lucide-react';
 
 export const services = [
   {
-    id: 'reels',
-    icon: 'Instagram',
-    title: "Dynamic Reels",
-    desc: "Perfectly timed, visually engaging clips.",
+    id: 'quick-tips',
+    icon: 'Lightbulb',
+    title: "Quick Tips 💡",
+    desc: "Actionable advice for your next video. Fresh ideas designed to simplify content creation while balancing family life.",
   },
   {
-    id: 'tiktoks',
+    id: 'viral-blueprints',
+    icon: 'Video',
+    title: "Viral Blueprints 📹",
+    desc: "Access updated viral strategy blueprints and proven strategies for #viralvideocontentreadytopost.",
+  },
+  {
+    id: 'content-shop',
+    icon: 'ShoppingBag',
+    title: "Content Shop",
+    desc: "Browse content for sale, grab content ready to post, and access easy tutorials to learn new tricks today.",
+  },
+  {
+    id: 'tutorials',
     icon: 'MonitorPlay',
-    title: "Trend TikToks",
-    desc: "Optimized for virality with hooks.",
+    title: "Mom Moments",
+    desc: "Real mom moments and easy tutorials that make content creation relatable and fun for your audience.",
   },
   {
-    id: 'podcast',
-    icon: 'Mic2',
-    title: "Podcast Video",
-    desc: "Convert audio gems into visual clips.",
+    id: 'ideas',
+    icon: 'Zap',
+    title: "Content Ideas",
+    desc: "Never run out of inspiration. We provide clear, practical advice for daily posting consistency.",
   },
   {
-    id: 'webinar',
-    icon: 'Twitter',
-    title: "Webinar Clips",
-    desc: "Insights into bite-sized content.",
-  },
-  {
-    id: 'repurposing',
-    icon: 'MonitorPlay',
-    title: "Repurposing",
-    desc: "Maximize existing content library.",
-  },
-  {
-    id: 'engagement',
-    icon: 'BarChart3',
-    title: "Engagement",
-    desc: "Boost views, followers, and interaction.",
+    id: 'community',
+    icon: 'UserCheck',
+    title: "Join the Fun",
+    desc: "Comment and engage with a community of moms who are crushing it on social media just like you.",
   }
 ];
 
 export const positioningCards = [
   {
-    id: 'ai',
+    id: 'simple',
     icon: 'Zap',
-    title: "AI-Powered",
-    description: "Proprietary algorithms scan hours of footage in minutes to find viral hooks."
+    title: "Simple Strategies",
+    description: "ChinaMentor is dedicated to delivering straightforward tips for moms producing viral short videos."
   },
   {
-    id: 'human',
+    id: 'relatable',
     icon: 'UserCheck',
-    title: "Human-Refined",
-    description: "Expert editors add the nuance, humor, and pacing AI can't replicate."
+    title: "Relatable Content",
+    description: "Our goal is to make mom life easier while ensuring your content remains relatable and effective."
   },
   {
-    id: 'conversion',
+    id: 'success',
     icon: 'TrendingUp',
-    title: "Conversion-First",
-    description: "Every clip is engineered to drive clicks, follows, and sales."
+    title: "Social Success",
+    description: "Discover strategies for social media marketing that work for your schedule, not against it."
   },
   {
     id: 'dashboard',
     icon: 'Layers',
-    title: "Dashboard",
-    description: "Real-time tracking of your content pipeline and performance metrics."
+    title: "Content Hub",
+    description: "All your viral blueprints, tutorials, and ready-to-post assets in one easy-to-access location."
   },
   {
-    id: 'efficiency',
+    id: 'balance',
     icon: 'CheckCircle',
-    title: "Efficiency",
-    description: "Turn one recording session into a month of social content."
+    title: "Life Balance",
+    description: "Stop stressing over algorithms. Get the simple tricks that let you post, grow, and get back to your family."
   }
 ];
 
 export const pricingPlans = [
   {
     id: 'starter',
-    name: "Starter",
-    description: "Perfect for creators just starting to repurpose content.",
-    price: "$997",
+    name: "Busy Mom",
+    description: "Perfect for moms starting their content journey.",
+    price: "$97",
     period: "/mo",
     features: [
-      "10 High-Impact Short Clips",
-      "Basic AI Content Analysis",
-      "Human Quality Review",
-      "Custom Brand Template",
-      "72-Hour Turnaround",
-      "1 Revision Round"
+      "5 Viral Content Ideas/Week",
+      "Access to Quick Tips Library",
+      "Monthly Viral Blueprint",
+      "Community Access",
+      "Self-Paced Tutorials",
     ],
-    cta: "Start Basic",
+    cta: "Start Simple",
     popular: false
   },
   {
     id: 'growth',
-    name: "Growth",
-    description: "For brands ready to dominate social feeds daily.",
-    price: "$1,997",
+    name: "Content Queen",
+    description: "For moms ready to dominate the feed.",
+    price: "$197",
     period: "/mo",
     features: [
-      "20 Viral-Ready Short Clips",
-      "Deep AI Trend Analysis",
-      "Senior Editor Polish",
-      "Dynamic Captions & B-Roll",
-      "48-Hour Turnaround",
-      "Unlimited Revisions",
-      "Dedicated Account Manager"
+      "Daily Viral Hooks & Ideas",
+      "Full Viral Blueprint Access",
+      "Ready-to-Post Video Assets",
+      "Trend Alerts & Updates",
+      "Priority Community Support",
+      "Content Audit Checklist"
     ],
-    cta: "Get Growth",
+    cta: "Get the Crown",
     popular: true
   },
   {
     id: 'scale',
-    name: "Scale",
-    description: "Full-service content engine for large teams.",
+    name: "Viral Superstar",
+    description: "Direct mentorship for maximum impact.",
     price: "Custom",
     period: "",
     features: [
-      "40+ Clips Per Month",
-      "Multi-Platform Strategy",
-      "Thumbnail Design Included",
-      "Direct Slack Access",
-      "24-Hour Priority Delivery",
-      "Raw Project Files",
-      "White-Label Options"
+      "1-on-1 Content Strategy",
+      "Personalized Viral Blueprints",
+      "Brand Deal Negotiation Tips",
+      "Direct Feedback on Drafts",
+      "Exclusive Mastermind Group",
+      "Done-For-You Editing Options"
     ],
-    cta: "Contact Sales",
+    cta: "Apply Now",
     popular: false
   }
 ];
 
 export const portfolioCases = [
   {
-    id: 'techtalks',
-    category: "Podcast Repurposing",
-    icon: 'Mic',
-    title: "TechTalks Daily",
-    original: "2-Hour Deep Dive Episode",
-    result: "12 Viral TikToks & Reels",
-    stats: "+300% Views",
-    description: "We took a dense technical discussion and extracted high-energy debates, adding dynamic captions and b-roll to retain Gen-Z attention.",
-    color: "from-purple-600 to-blue-600"
+    id: 'mom-life',
+    category: "#RelatableMom",
+    icon: 'UserCheck',
+    title: "Morning Routine",
+    original: "Standard Vlog",
+    result: "1.2M Views",
+    stats: "+50k Followers",
+    description: "Transformed a chaotic morning routine into a hilarious, relatable viral reel using our hook strategy.",
+    color: "from-indigo-600 to-violet-600"
   },
   {
-    id: 'growth-summit',
-    category: "Webinar Highlights",
-    icon: 'Presentation',
-    title: "SaaS Growth Summit",
-    original: "60-min Product Demo",
-    result: "5 LinkedIn Feature Spotlights",
-    stats: "45 Qualified Leads",
-    description: "Transformed a dry product walkthrough into snappy, problem-solution clips designed specifically for LinkedIn's autoplay feed.",
-    color: "from-brand-600 to-emerald-600"
+    id: 'quick-tips',
+    category: "Coaching",
+    icon: 'Lightbulb',
+    title: "Lunch Packing Hack",
+    original: "Simple Tip",
+    result: "500k Shares",
+    stats: "Viral Trend",
+    description: "A 15-second tip turned into a massive trend. Simple editing, maximum relatability.",
+    color: "from-emerald-600 to-teal-600"
   },
   {
-    id: 'startup-journey',
-    category: "Founder Vlogs",
+    id: 'viral-dance',
+    category: "Fun & Trends",
     icon: 'Video',
-    title: "Startup Journey",
-    original: "Weekly Raw Vlogs",
-    result: "Daily Instagram Stories",
-    stats: "+10k Followers",
-    description: "Polished raw camera footage into a cohesive narrative arc, adding sound design and pacing that keeps viewers watching till the end.",
-    color: "from-orange-500 to-red-600"
+    title: "Mom & Me Dance",
+    original: "Living Room Fun",
+    result: "Trending Audio",
+    stats: "Top 10 Sound",
+    description: "Leveraged a trending sound with a unique 'mom life' twist that resonated with millions.",
+    color: "from-rose-500 to-orange-600"
   }
 ];

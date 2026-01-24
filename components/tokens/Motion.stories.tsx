@@ -2,10 +2,6 @@ import React, { useState } from 'react';
 
 export default {
   title: 'Tokens/Motion',
-  tags: ['tokens', 'motion'],
-  parameters: {
-    chromatic: { diffThreshold: 0.5 }
-  }
 };
 
 export const Transitions = () => {

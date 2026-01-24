@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChinaMenTor.art | AI Video Repurposing Studio</title>
-    <meta name="description" content="Transform long-form content into viral short clips with AI-powered editing and human polish. ChinaMenTor.art helps creators amplify their reach effortlessly.">
-    <meta name="keywords" content="video repurposing, AI video editing, content creation, short-form video, TikTok, Reels, YouTube Shorts">
+    <title>ChinaMentor 🌶️ | Viral Short-Form Content</title>
+    <meta name="description" content="We make mom life simple. Discover simple strategies for busy moms to create viral short videos and keep your audience engaged daily.">
+    <meta name="keywords" content="relatable mom content, viral video content, short form videos, mom life, content for sale, viral strategies">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chinamentor.art/">
-    <meta property="og:title" content="ChinaMenTor.art | AI Video Repurposing">
-    <meta property="og:description" content="Transform long-form content into viral short clips. AI-Powered. Human Refined.">
+    <meta property="og:title" content="ChinaMentor 🌶️ | Viral Short-Form Content">
+    <meta property="og:description" content="Mom life made simple. Find quick tips, viral videos, and content ideas.">
     <meta property="og:image" content="https://cdn.imgchest.com/files/335b848a092d.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://chinamentor.art/">
-    <meta property="twitter:title" content="ChinaMenTor.art | AI Video Repurposing">
-    <meta property="twitter:description" content="Transform long-form content into viral short clips. AI-Powered. Human Refined.">
+    <meta property="twitter:title" content="ChinaMentor 🌶️ | Viral Short-Form Content">
+    <meta property="twitter:description" content="Mom life made simple. Find quick tips, viral videos, and content ideas.">
     <meta property="twitter:image" content="https://cdn.imgchest.com/files/335b848a092d.png">
 
     <!-- Structured Data -->
@@ -26,17 +26,17 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "ChinaMenTor.art",
-      "description": "AI-powered video repurposing service",
+      "name": "ChinaMentor",
+      "description": "Viral short-form content strategies for moms.",
       "provider": {
         "@type": "Organization",
-        "name": "ChinaMenTor.art",
+        "name": "ChinaMentor",
         "url": "https://chinamentor.art"
       },
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "USD",
-        "lowPrice": "997"
+        "lowPrice": "97"
       }
     }
     </script>
@@ -109,22 +109,50 @@
         color: #f5f5f5;
         font-family: 'Inter', sans-serif;
       }
-      
+
+      /* Default behavior: Hidden and system cursor preserved */
+      .custom-cursor {
+        display: none;
+        pointer-events: none;
+      }
+
+      /* Apply custom cursor logic only on precise pointers with hover support */
       @media (pointer: fine) and (hover: hover) {
         body {
           cursor: none;
         }
-        .custom-cursor {
-          display: block;
-        }
-        a, button, [role="button"] {
+        
+        /* Ensure interactive elements also hide the system cursor to prevent flickering */
+        a, 
+        button, 
+        [role="button"],
+        input[type="submit"],
+        input[type="button"],
+        label {
           cursor: none !important;
         }
-      }
-      
-      @media (pointer: coarse) {
+
         .custom-cursor {
-          display: none !important;
+          display: block;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 20px;
+          height: 20px;
+          border: 1px solid #d3fd50;
+          border-radius: 50%;
+          z-index: 9999;
+          transform: translate(-50%, -50%);
+          transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+          mix-blend-mode: difference;
+          will-change: transform;
+        }
+
+        .custom-cursor.hovered {
+          width: 50px;
+          height: 50px;
+          background-color: rgba(211, 253, 80, 0.15);
+          border-color: transparent;
         }
       }
       
@@ -152,28 +180,6 @@
         background: #d3fd50; 
       }
 
-      .custom-cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 20px;
-        height: 20px;
-        border: 1px solid #d3fd50;
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: width 0.3s, height 0.3s, background-color 0.3s;
-        mix-blend-mode: difference;
-        display: none;
-      }
-      .custom-cursor.hovered {
-        width: 50px;
-        height: 50px;
-        background-color: rgba(211, 253, 80, 0.1);
-        border-color: transparent;
-      }
-
       .noise-overlay {
         position: fixed;
         top: 0;
@@ -184,6 +190,20 @@
         z-index: 9998;
         opacity: 0.03;
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      .stroke-text {
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+      }
+
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-marquee {
+        display: flex;
+        width: 200%;
+        animation: marquee 30s linear infinite;
       }
     </style>
   <script type="importmap">
@@ -210,18 +230,31 @@
     <div id="root"></div>
     <script>
       const cursor = document.getElementById('cursor');
-      document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-      });
+      
+      // Tracking only if it's a precise pointer to save on resource usage for touch devices
+      const isPrecisePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
 
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('a') || e.target.closest('button') || e.target.getAttribute('role') === 'button') {
-          cursor.classList.add('hovered');
-        } else {
-          cursor.classList.remove('hovered');
-        }
-      });
+      if (isPrecisePointer && cursor) {
+        document.addEventListener('mousemove', (e) => {
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mouseover', (e) => {
+          const target = e.target;
+          if (target && (
+            target.tagName === 'A' || 
+            target.tagName === 'BUTTON' || 
+            target.closest('a') || 
+            target.closest('button') || 
+            target.getAttribute('role') === 'button'
+          )) {
+            cursor.classList.add('hovered');
+          } else {
+            cursor.classList.remove('hovered');
+          }
+        });
+      }
     </script>
   </body>
 </html>

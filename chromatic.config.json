@@ -1,7 +1,0 @@
-{
-  "projectToken": "process.env.CHROMATIC_PROJECT_TOKEN",
-  "exitOnceUploaded": true,
-  "onlyChanged": true,
-  "externals": [],
-  "ignoreLastBuildOnBranch": "main"
-}

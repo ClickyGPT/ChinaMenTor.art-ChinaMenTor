@@ -4,7 +4,6 @@ import Section from './Section';
 export default {
   title: 'UI/Section',
   component: Section,
-  tags: ['docs', 'safe'],
 };
 
 const ContentPlaceholder = ({ label }: { label: string }) => (
